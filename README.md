@@ -9,7 +9,7 @@ in one line above the input box, how much of your plan limits you have used:
 
 - orange: the 5-hour limit and when it resets (`16:35` today, `Fri 12:00` on another day);
 - blue: the weekly limit;
-- the gray ⟳ on the left refreshes the figures. In Claude Code Desktop it fetches fresh account
+- the gray ⟳ on the left (Claude Code Desktop only) refreshes the figures: it fetches fresh account
   limits from the app, including usage in other sessions and on claude.ai.
 
 Without a click, the line updates by itself after every model response.
@@ -31,7 +31,7 @@ The line appears in new sessions; in open ones, after `/reload-plugins`.
 
 ## Good to know
 
-- Fresh limits on ⟳ come only from Claude Code Desktop. In the terminal the figures are from the last model response.
+- In the terminal there is no ⟳: the figures come from the last model response.
 - After Claude Code Desktop restarts, sessions in the sidebar show no line until you send a message.
   The app starts a session's Claude Code process only then, and the mod runs inside that process.
   The line appears as soon as the message is sent, before the model replies.

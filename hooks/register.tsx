@@ -78,6 +78,8 @@ export const register: Register = on => {
       sep: SEP,
       orange: ORANGE,
       blue: BLUE,
+      // ⟳ fetches fresh limits from the desktop app only; the terminal has no such source.
+      refresh: e.surface === 'desktop',
       ...(l.week === undefined ? {} : { week: l.week }),
     }
 

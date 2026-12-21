@@ -20,6 +20,17 @@ test('line above the box: ⟳ and "11% · 17:10 · 14%" with no label, even with
   await ui.unmount()
 })
 
+test('the terminal shows the figures without ⟳', async ($, on) => {
+  on('state.get', (_, e) =>
+    e.key === 'limits' ? { value: { value: LIMITS, version: 1 } } : { value: { value: false, version: 1 } },
+  )
+  const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
+  expect(await ui.find({ type: 'Text', text: /⟳/, in: 'limits' })).toBeUndefined()
+  expect((await ui.find({ type: 'Text', text: /11%/, in: 'limits' }))?.text).toBe('11% · 17:10')
+  expect((await ui.find({ type: 'Text', text: /14%/, in: 'limits' }))?.text).toBe('14%')
+  await ui.unmount()
+})
+
 test('a click on ⟳ fetches fresh limits from the app, a click on the figures does not', async ($, on) => {
   let stored: unknown = LIMITS
   let calls = 0
