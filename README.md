@@ -1,9 +1,12 @@
-# plan-limits: Claude plan limits above the input box
+# Claude code plan-limits: Claude plan limits above the input box
 
-A mod for Claude Code. In Claude Desktop (the Code tab) and in the terminal it shows,
+A mod for Claude Code. In Claude Code Desktop (the Code tab) and in the terminal it shows,
 in one line above the input box, how much of your plan limits you have used:
 
 ![The limits line above the input box in Claude Desktop](docs/screenshot.png)
+<img width="751" height="138" alt="image" src="https://github.com/user-attachments/assets/061cd501-efc4-4d07-bf48-4591ac09359f" />
+
+
 
 - orange: the 5-hour limit and when it resets (`16:35` today, `Fri 12:00` on another day);
 - blue: the weekly limit;
