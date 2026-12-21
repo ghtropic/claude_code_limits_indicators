@@ -8,7 +8,7 @@ const CELL = {
 
 const LIMITS = { five: '11%', reset: '17:10', week: '14%' }
 
-test('строка над полем: ⟳ и «11% · 17:10 · 14%» без подписи, даже без места сбоку', async ($, on) => {
+test('line above the box: ⟳ and "11% · 17:10 · 14%" with no label, even with no room beside it', async ($, on) => {
   on('state.get', (_, e) =>
     e.key === 'limits' ? { value: { value: LIMITS, version: 1 } } : { value: { value: false, version: 1 } },
   )
@@ -20,7 +20,7 @@ test('строка над полем: ⟳ и «11% · 17:10 · 14%» без по
   await ui.unmount()
 })
 
-test('нажатие на ⟳ берёт свежие лимиты у приложения, нажатие на цифры — нет', async ($, on) => {
+test('a click on ⟳ fetches fresh limits from the app, a click on the figures does not', async ($, on) => {
   let stored: unknown = LIMITS
   let calls = 0
   on('state.get', (_, e) => (e.key === 'limits' ? { value: { value: stored, version: 1 } } : { value: { value: false, version: 1 } }))

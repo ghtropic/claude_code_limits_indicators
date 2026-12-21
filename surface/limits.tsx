@@ -1,9 +1,9 @@
 import type { ClientModule } from 'claude-code'
 
-// Строка над полем ввода: серая ⟳ (нажатие — обновить), затем цифры.
+// The line above the input box: a gray ⟳ (click to refresh), then the figures.
 type Props = { five: string; week?: string; sep: string; orange: string; blue: string }
 
-// «⟳» в шрифте приложения крупнее «↻» и ближе к высоте цифр.
+// "⟳" renders larger than "↻" in the app's font, closer to the digits' height.
 const REFRESH = '⟳'
 
 const Limits: ClientModule<Props, true> = (p, surface) => {

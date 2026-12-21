@@ -1,12 +1,12 @@
 import type { SessionRateLimit } from 'claude-code'
 import type { Limits } from '../types'
 
-const DAYS = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб']
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
-// Время сброса в местном поясе: сегодня — «16:35», в другой день — «пт 12:00».
-// offsetMin — смещение пояса от UTC в минутах (Москва: 180).
+// Reset time in the local time zone: "16:35" today, "Fri 12:00" on another day.
+// offsetMin is the zone's offset from UTC in minutes (e.g. 180 for UTC+3).
 export const formatReset = (iso: string, nowMs: number, offsetMin: number): string => {
   const shift = offsetMin * 60_000
   const at = new Date(Date.parse(iso) + shift)
@@ -22,8 +22,8 @@ export const formatReset = (iso: string, nowMs: number, offsetMin: number): stri
 
 const pct = (w: SessionRateLimit) => `${Math.round(w.percentUsed)}%`
 
-// 5-часовой процент, время его сброса и недельный процент.
-// null — 5-часового окна нет (не подписка или ответа модели ещё не было).
+// The 5-hour percentage, its reset time and the weekly percentage.
+// null when there is no 5-hour window (not a subscription, or no model response yet).
 export const formatLimits = (
   limits: readonly SessionRateLimit[],
   nowMs: number,
@@ -38,19 +38,13 @@ export const formatLimits = (
   return l
 }
 
-export const SEP_WIDE = ' · '
-export const SEP_NARROW = '·'
+export const SEP = ' · '
 
-const parts = (l: Limits) => [l.five, l.reset, l.week].filter((p): p is string => p !== undefined)
+// The whole line as text: "87% · 16:35 · 14%".
+export const limitsText = (l: Limits): string =>
+  [l.five, l.reset, l.week].filter((p): p is string => p !== undefined).join(SEP)
 
-// Вся строка как текст: «87% · 16:35 · 14%» (узкая — «87%·16:35·14%»).
-export const limitsText = (l: Limits, sep: string = SEP_WIDE): string => parts(l).join(sep)
-
-// Разделитель, с которым строка помещается в maxColumns; undefined — не помещается никак.
-export const fitSep = (l: Limits, maxColumns: number): string | undefined =>
-  [SEP_WIDE, SEP_NARROW].find(sep => limitsText(l, sep).length <= maxColumns)
-
-// «+0300» → 180; непонятное — undefined.
+// "+0300" -> 180; anything else -> undefined.
 export const parseOffset = (text: string): number | undefined => {
   const m = /^([+-])(\d{2})(\d{2})$/.exec(text.trim())
   if (m === null) return undefined
@@ -58,8 +52,8 @@ export const parseOffset = (text: string): number | undefined => {
   return m[1] === '-' ? -minutes : minutes
 }
 
-// Ответ инструмента приложения get_usage (карточка лимитов) → окна в форме сессии.
-// Окна узнаются по подписи: «5-hour limit» и «Weekly · all models».
+// The desktop app's get_usage tool result (its usage card) -> windows in the session's shape.
+// Windows are recognized by their labels: "5-hour limit" and "Weekly · all models".
 export const windowsFromAppUsage = (text: string): SessionRateLimit[] => {
   let data: unknown
   try {

@@ -1,18 +1,18 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register, SessionRateLimit } from 'claude-code'
-import { formatLimits, parseOffset, SEP_WIDE, windowsFromAppUsage } from './format'
+import { formatLimits, parseOffset, SEP, windowsFromAppUsage } from './format'
 
 const ORANGE = '#E07A2E'
 const BLUE = '#5AA3F0'
-// Отступ от правого края поля ввода, в символах: по правому краю кнопки отправки.
+// Inset from the input box's right edge, in character cells: lines up with the send button.
 const RIGHT_INSET = 2.5
-// Подъём над полем ввода, в строках (0,25 строки — около 4 px).
+// Lift above the input box, in rows (0.25 of a row is about 4 px).
 const LIFT = 0.25
 
 const limits = atom({ plugin: 'plan-limits', key: 'limits' } as const, null)
 const isRefreshing = atom({ plugin: 'plan-limits', key: 'isRefreshing' } as const, false)
 
-// Смещение пояса компьютера: модуль может работать в UTC, поэтому спрашиваем `date`.
+// The computer's time zone offset: the module may run in UTC, so ask `date`.
 let offsetMin: number | undefined
 
 const localOffset = async ($: EngineInterface): Promise<number> => {
@@ -32,8 +32,8 @@ const remember = async ($: EngineInterface, windows: readonly SessionRateLimit[]
   if (next !== null) await update($, limits, () => next)
 }
 
-// Свежие лимиты аккаунта — у приложения (те же, что в его карточке лимитов):
-// учитывают траты в других сессиях и в claude.ai. Вне приложения — то, что есть в сессии.
+// Fresh account limits come from the desktop app (the same as its usage card):
+// they include usage in other sessions and on claude.ai. Outside the app, the session's own figures.
 const refresh = async ($: EngineInterface) => {
   await update($, isRefreshing, () => true)
   try {
@@ -61,21 +61,21 @@ export const register: Register = on => {
     return next(e)
   })
 
-  // Нажатие ⟳ в строке над полем ввода.
+  // A click on ⟳ in the line above the input box.
   on('ui.message', async ($, e, next) => {
     if (e.data === 'refresh' && !(await read($, isRefreshing))) await refresh($)
     return next(e)
   })
 
-  // Строка над полем ввода, прижатая к его правому краю: без фона, высотой в строку.
-  // Ячейка шириной 0 у правого края поля не занимает места; строка «плавает» над полем.
+  // The line above the input box, at its right edge: no background, one row high.
+  // A zero-width cell at the box's right edge takes no room; the line floats above the box.
   on('ui.render', { component: 'BesidePrompt' }, async ($, e, next) => {
     const l = await read($, limits)
     if (l === null || (e.surface !== 'desktop' && e.surface !== 'terminal')) return next(e)
     const { Box, Client } = $.ui.resolve(e)
     const props = {
-      five: l.reset === undefined ? l.five : `${l.five}${SEP_WIDE}${l.reset}`,
-      sep: SEP_WIDE,
+      five: l.reset === undefined ? l.five : `${l.five}${SEP}${l.reset}`,
+      sep: SEP,
       orange: ORANGE,
       blue: BLUE,
       ...(l.week === undefined ? {} : { week: l.week }),
