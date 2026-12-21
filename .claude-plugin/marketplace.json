@@ -1,0 +1,5 @@
+{
+  "name": "ccd-limits-indicators",
+  "owner": { "name": "ghtropic" },
+  "plugins": [{ "name": "plan-limits", "source": "./", "description": "Лимиты плана Claude над полем ввода в Claude Code" }]
+}
