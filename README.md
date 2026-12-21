@@ -5,8 +5,7 @@ in one line above the input box, how much of your plan limits you have used:
 
 <img src="docs/screenshot.png" width="751" alt="The limits line above the input box in Claude Code Desktop" />
 
-<img width="756" height="137" alt="image" src="https://github.com/user-attachments/assets/7e107495-cb63-4d39-918c-a4d92a7fa5c3" />
-
+<img src="https://github.com/user-attachments/assets/7e107495-cb63-4d39-918c-a4d92a7fa5c3" width="751" alt="The limits line in Claude Code Desktop, another example" />
 
 - orange: the 5-hour limit and when it resets (`16:35` today, `Fri 12:00` on another day);
 - blue: the weekly limit;
