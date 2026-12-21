@@ -18,14 +18,14 @@ Without a click, the line updates by itself after every model response.
 ## Install
 
 ```
-/plugin install plan-limits --marketplace ghtropic/CCD_limits_indicators
+/plugin install plan-limits --marketplace ghtropic/claude_code_limits_indicators
 ```
 
 or in a terminal:
 
 ```bash
-claude plugin marketplace add ghtropic/CCD_limits_indicators
-claude plugin install plan-limits@ccd-limits-indicators
+claude plugin marketplace add ghtropic/claude_code_limits_indicators
+claude plugin install plan-limits@claude-code-limits-indicators
 ```
 
 The line appears in new sessions; in open ones, after `/reload-plugins`.
