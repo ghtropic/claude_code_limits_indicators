@@ -1,1 +1,1 @@
-{ "name": "plan-limits", "version": "0.3.0", "description": "Лимиты плана над полем ввода: 5-часовой с временем сброса и недельный, кнопка обновления", "types": "./types/index.d.ts" }
+{ "name": "plan-limits", "version": "0.3.0", "description": "Лимиты плана над полем ввода: 5-часовой с временем сброса и недельный, кнопка обновления", "types": "./types/index.d.ts", "license": "MIT" }
