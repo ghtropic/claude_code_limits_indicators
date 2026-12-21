@@ -32,6 +32,9 @@ The line appears in new sessions; in open ones, after `/reload-plugins`.
 ## Good to know
 
 - Fresh limits on ⟳ come only from Claude Code Desktop. In the terminal the figures are from the last model response.
+- After Claude Code Desktop restarts, sessions in the sidebar show no line until you send a message.
+  The app starts a session's Claude Code process only then, and the mod runs inside that process.
+  The line appears as soon as the message is sent, before the model replies.
 - The right inset and the lift above the box are the `RIGHT_INSET` and `LIFT` constants in `hooks/register.tsx`.
 - Limits from the app are recognized by its English labels ("5-hour limit", "Weekly · all models").
 
